@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mieli flotante</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#fff9fc;
+color:#654b75;
+}
+
+main{
+padding:25px;
+text-align:center;
+}
+
+#mieli{
+position:fixed;
+bottom:18px;
+right:12px;
+width:160px;
+z-index:9999;
+border:0;
+padding:0;
+background:transparent;
+cursor:pointer;
+animation:flotar 3s ease-in-out infinite;
+}
+
+#mieli img{
+width:100%;
+display:block;
+filter:drop-shadow(0 5px 8px #0002);
+}
+
+@keyframes flotar{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-9px)}
+}
+
+#ventana{
+display:none;
+position:fixed;
+bottom:15px;
+right:12px;
+width:380px;
+max-width:calc(100vw - 24px);
+height:650px;
+max-height:85dvh;
+background:white;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 5px 30px #0003;
+z-index:10000;
+flex-direction:column;
+}
+
+.barra{
+background:#9674ac;
+color:white;
+padding:12px 16px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.cerrar{
+background:transparent;
+border:none;
+color:white;
+font-size:26px;
+cursor:pointer;
+}
+
+iframe{
+width:100%;
+flex:1;
+min-height:0;
+border:0;
+}
+
+@media(prefers-reduced-motion:reduce){
+#mieli{animation:none}
+}
+</style>
+</head>
+
+<body>
+
+<main>
+<h2>Mortero, Flores y Miel®</h2>
+<p>Página de prueba de nuestra asistente virtual.</p>
+<p>Toca a Mieli para conversar con ella.</p>
+</main>
+
+<button id="mieli" onclick="abrir()" aria-label="Conversar con Mieli">
+<img src="mieli-flotante.png.png" alt="Hola, ¿te puedo ayudar?">
+</button>
+
+<section id="ventana" aria-label="Conversación con Mieli">
+
+<div class="barra">
+<strong>Conversando con Mieli</strong>
+<button class="cerrar" onclick="cerrar()" aria-label="Cerrar conversación">×</button>
+</div>
+
+<iframe src="index.html" title="Asistente virtual Mieli"></iframe>
+
+</section>
+
+<script>
+function abrir(){
+document.getElementById('ventana').style.display='flex';
+document.getElementById('mieli').style.display='none';
+}
+
+function cerrar(){
+document.getElementById('ventana').style.display='none';
+document.getElementById('mieli').style.display='block';
+}
+</script>
+
+</body>
+</html>
