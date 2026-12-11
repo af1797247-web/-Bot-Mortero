@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asistente Mortero</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff8fc;font-family:Arial,sans-serif;color:#493653}
+main{max-width:600px;margin:auto;padding:16px}
+header{background:#e5d4ed;padding:22px;border-radius:18px;text-align:center}
+h2{margin:0;font-size:22px}
+header p{font-size:14px}
+#chat{min-height:240px;max-height:380px;overflow:auto;padding:12px 0}
+.msg{background:#f0e5f5;padding:14px;margin:10px 0;border-radius:15px;line-height:1.5;white-space:pre-line}
+.user{background:#fff0c9;margin-left:35px}
+.bot{margin-right:35px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{background:#f5dce8;color:#493653;border:1px solid #e1c8df;border-radius:12px;padding:13px;cursor:pointer;font-size:14px}
+form{display:flex;gap:8px;margin-top:16px}
+input{min-width:0;flex:1;padding:14px;border:1px solid #d9c5df;border-radius:12px;font-size:16px}
+form button{background:#88639e;color:white}
+a{color:#79508e}
+footer{text-align:center;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h2>Mortero, Flores y Miel®</h2>
+<p>🌸 Tu asistente virtual</p>
+</header>
+
+<div id="chat" role="log" aria-live="polite">
+<div class="msg bot">¡Hola! Bienvenido a Mortero, Flores y Miel®. Estoy aquí para ayudarte. ¿Qué te gustaría consultar?</div>
+</div>
+
+<div class="menu">
+<button onclick="preguntar('Jabones')">🧼 Jabones</button>
+<button onclick="preguntar('Velas')">🕯️ Velas</button>
+<button onclick="preguntar('Entregas')">🚚 Entregas</button>
+<button onclick="preguntar('Pedidos')">🛍️ Pedidos</button>
+<button onclick="preguntar('Modo de uso')">🌸 Modo de uso</button>
+<button onclick="preguntar('Catálogo')">📖 Catálogo</button>
+</div>
+
+<form id="formulario">
+<input id="mensaje" placeholder="Escribe tu pregunta..." aria-label="Tu pregunta" autocomplete="off">
+<button type="submit">Enviar</button>
+</form>
+
+<footer>Mortero, Flores y Miel®<br>Ciudad del Carmen, Campeche</footer>
+</main>
+
+<script>
+function agregar(texto,tipo){
+const chat=document.getElementById('chat');
+const div=document.createElement('div');
+div.className='msg '+tipo;
+div.textContent=texto;
+chat.appendChild(div);
+chat.scrollTop=chat.scrollHeight;
+}
+
+function preguntar(texto){
+if(!texto.trim())return;
+agregar(texto,'user');
+
+let t=texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+let r='';
+
+if(/hola|buenos dias|buenas tardes/.test(t)){
+r='¡Hola! Qué gusto atenderte. Puedes preguntarme por nuestros jabones, velas, precios o entregas.';
+}else if(/ingrediente|composicion/.test(t)){
+r='Nuestro jabón de arroz contiene base de jabón de glicerina, harina de arroz, fécula de maíz, leche en polvo y glicerina vegetal.';
+}else if(/modo de uso|como se usa|como usar/.test(t)){
+r='Humedece tu rostro, aplica suavemente el jabón de arroz y enjuaga con abundante agua. Si presentas irritación, suspende su uso.';
+}else if(/entrega|envio|domicilio|ubicacion/.test(t)){
+r='Realizamos entregas exclusivamente en Ciudad del Carmen, Campeche. El servicio a domicilio tiene un costo de $50. Contamos con opciones de entrega gratuita en ciertas zonas y compras mayores a $500.';
+}else if(/pedido|comprar|pago|whatsapp|contacto|alejandra|catalogo/.test(t)){
+r='Visita nuestro catálogo digital para consultar los productos y solicitar atención personalizada.';
+}else if(/jabon|arroz|facial/.test(t)){
+r='🧼 Jabón facial de arroz de 60 g.\nPrecio individual: $35.\nPaquete de 4 piezas: $120.';
+}else if(/vela|canela|rosita|rosas|nochebuena/.test(t)){
+r='🕯️ Nuestras velas:\nVela Rosita, aroma rosas: $35.\nVela Nochebuena, aroma rosas: $60.\nVela navideña, aroma canela: $170.';
+}else if(/precio|cuesta|costo/.test(t)){
+r='Tenemos jabones desde $35 y velas desde $35. ¿Qué producto te interesa?';
+}else if(/gracias/.test(t)){
+r='¡Gracias por visitarnos! Estamos para servirte.';
+}else{
+r='Por el momento no tengo una respuesta para esa pregunta. Puedes consultar nuestro catálogo para recibir atención personalizada.';
+}
+
+agregar(r,'bot');
+
+if(/pedido|comprar|pago|whatsapp|contacto|alejandra|catalogo/.test(t)){
+const enlace=document.createElement('a');
+enlace.href='https://morterofloresymiel.netlify.app/';
+enlace.target='_blank';
+enlace.rel='noopener noreferrer';
+enlace.textContent='Abrir catálogo digital';
+document.getElementById('chat').lastChild.appendChild(document.createElement('br'));
+document.getElementById('chat').lastChild.appendChild(enlace);
+document.getElementById('chat').scrollTop=document.getElementById('chat').scrollHeight;
+}
+}
+
+document.getElementById('formulario').addEventListener('submit',function(e){
+e.preventDefault();
+const campo=document.getElementById('mensaje');
+preguntar(campo.value);
+campo.value='';
+});
+</script>
+</body>
+</html>
