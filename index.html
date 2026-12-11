@@ -4,61 +4,153 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Asistente Mortero</title>
+<title>Mieli | Mortero, Flores y Miel®</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#fff8fc;font-family:Arial,sans-serif;color:#493653}
-main{max-width:600px;margin:auto;padding:16px}
-header{background:#e5d4ed;padding:22px;border-radius:18px;text-align:center}
-h2{margin:0;font-size:22px}
-header p{font-size:14px}
-#chat{min-height:240px;max-height:380px;overflow:auto;padding:12px 0}
-.msg{background:#f0e5f5;padding:14px;margin:10px 0;border-radius:15px;line-height:1.5;white-space:pre-line}
-.user{background:#fff0c9;margin-left:35px}
-.bot{margin-right:35px}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-button{background:#f5dce8;color:#493653;border:1px solid #e1c8df;border-radius:12px;padding:13px;cursor:pointer;font-size:14px}
-form{display:flex;gap:8px;margin-top:16px}
-input{min-width:0;flex:1;padding:14px;border:1px solid #d9c5df;border-radius:12px;font-size:16px}
-form button{background:#88639e;color:white}
-a{color:#79508e}
-footer{text-align:center;font-size:12px;padding:20px}
+body{
+margin:0;
+background:#fff9fc;
+font-family:Arial,sans-serif;
+color:#493653;
+}
+main{
+max-width:600px;
+margin:auto;
+padding:15px;
+}
+header{
+background:#f3e5ed;
+border-radius:20px;
+padding:20px;
+text-align:center;
+}
+header img{
+width:115px;
+height:115px;
+object-fit:cover;
+object-position:center 25%;
+border-radius:50%;
+border:4px solid white;
+}
+h1{
+font-size:26px;
+margin:8px 0;
+color:#805b90;
+}
+header p{
+font-size:13px;
+margin:6px;
+}
+.estado{
+color:#527b58;
+font-size:12px;
+}
+#chat{
+height:42vh;
+min-height:220px;
+overflow:auto;
+padding:12px 0;
+}
+.msg{
+padding:13px;
+margin:10px 0;
+border-radius:16px;
+line-height:1.5;
+white-space:pre-line;
+font-size:15px;
+}
+.bot{
+background:#eee5f4;
+margin-right:30px;
+}
+.user{
+background:#fff3cf;
+margin-left:30px;
+}
+form{
+display:flex;
+gap:8px;
+background:white;
+padding:8px;
+border:1px solid #e4d5e9;
+border-radius:25px;
+}
+input{
+flex:1;
+min-width:0;
+border:none;
+outline:none;
+padding:10px;
+font-size:16px;
+background:transparent;
+}
+button{
+border:none;
+border-radius:22px;
+background:#9674ac;
+color:white;
+padding:12px 17px;
+font-size:15px;
+cursor:pointer;
+}
+a{color:#805b90}
+footer{
+text-align:center;
+font-size:11px;
+padding:15px;
+color:#8b7a91;
+}
 </style>
 </head>
 <body>
 <main>
 <header>
-<h2>Mortero, Flores y Miel®</h2>
-<p>🌸 Tu asistente virtual</p>
+<img src="Mieli.png" alt="Mieli">
+<h1>Mieli</h1>
+<p>Asistente virtual de</p>
+<p><strong>Mortero, Flores y Miel®</strong></p>
+<span class="estado">● Disponible</span>
 </header>
 
 <div id="chat" role="log" aria-live="polite">
-<div class="msg bot">¡Hola! Bienvenido a Mortero, Flores y Miel®. Estoy aquí para ayudarte. ¿Qué te gustaría consultar?</div>
-</div>
+<div class="msg bot">¡Hola! Soy Mieli, tu asistente virtual. 🌸
 
-<div class="menu">
-<button onclick="preguntar('Jabones')">🧼 Jabones</button>
-<button onclick="preguntar('Velas')">🕯️ Velas</button>
-<button onclick="preguntar('Entregas')">🚚 Entregas</button>
-<button onclick="preguntar('Pedidos')">🛍️ Pedidos</button>
-<button onclick="preguntar('Modo de uso')">🌸 Modo de uso</button>
-<button onclick="preguntar('Catálogo')">📖 Catálogo</button>
+Estoy aquí para resolver tus dudas sobre nuestros jabones, velas y servicios.
+
+¿En qué puedo ayudarte hoy?</div>
 </div>
 
 <form id="formulario">
-<input id="mensaje" placeholder="Escribe tu pregunta..." aria-label="Tu pregunta" autocomplete="off">
+<input id="mensaje" placeholder="Escríbele a Mieli..." aria-label="Tu pregunta" autocomplete="off">
 <button type="submit">Enviar</button>
 </form>
 
-<footer>Mortero, Flores y Miel®<br>Ciudad del Carmen, Campeche</footer>
+<footer>
+Mortero, Flores y Miel®<br>
+Ciudad del Carmen, Campeche<br>
+Asistente virtual automatizada
+</footer>
 </main>
 
 <script>
-function agregar(texto,tipo){
+const catalogo='https://morterofloresymiel.netlify.app/';
+
+function agregar(texto,tipo,link=false){
 const chat=document.getElementById('chat');
 const div=document.createElement('div');
 div.className='msg '+tipo;
 div.textContent=texto;
+
+if(link){
+const a=document.createElement('a');
+a.href=catalogo;
+a.target='_blank';
+a.rel='noopener noreferrer';
+a.textContent='Visitar nuestro catálogo';
+div.appendChild(document.createElement('br'));
+div.appendChild(a);
+}
+
 chat.appendChild(div);
 chat.scrollTop=chat.scrollHeight;
 }
@@ -67,46 +159,63 @@ function preguntar(texto){
 if(!texto.trim())return;
 agregar(texto,'user');
 
-let t=texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const t=texto.toLowerCase()
+.normalize('NFD')
+.replace(/[\u0300-\u036f]/g,'');
+
 let r='';
+let link=false;
 
-if(/hola|buenos dias|buenas tardes/.test(t)){
-r='¡Hola! Qué gusto atenderte. Puedes preguntarme por nuestros jabones, velas, precios o entregas.';
-}else if(/ingrediente|composicion/.test(t)){
-r='Nuestro jabón de arroz contiene base de jabón de glicerina, harina de arroz, fécula de maíz, leche en polvo y glicerina vegetal.';
-}else if(/modo de uso|como se usa|como usar/.test(t)){
-r='Humedece tu rostro, aplica suavemente el jabón de arroz y enjuaga con abundante agua. Si presentas irritación, suspende su uso.';
-}else if(/entrega|envio|domicilio|ubicacion/.test(t)){
-r='Realizamos entregas exclusivamente en Ciudad del Carmen, Campeche. El servicio a domicilio tiene un costo de $50. Contamos con opciones de entrega gratuita en ciertas zonas y compras mayores a $500.';
-}else if(/pedido|comprar|pago|whatsapp|contacto|alejandra|catalogo/.test(t)){
-r='Visita nuestro catálogo digital para consultar los productos y solicitar atención personalizada.';
-}else if(/jabon|arroz|facial/.test(t)){
-r='🧼 Jabón facial de arroz de 60 g.\nPrecio individual: $35.\nPaquete de 4 piezas: $120.';
-}else if(/vela|canela|rosita|rosas|nochebuena/.test(t)){
-r='🕯️ Nuestras velas:\nVela Rosita, aroma rosas: $35.\nVela Nochebuena, aroma rosas: $60.\nVela navideña, aroma canela: $170.';
-}else if(/precio|cuesta|costo/.test(t)){
-r='Tenemos jabones desde $35 y velas desde $35. ¿Qué producto te interesa?';
-}else if(/gracias/.test(t)){
-r='¡Gracias por visitarnos! Estamos para servirte.';
-}else{
-r='Por el momento no tengo una respuesta para esa pregunta. Puedes consultar nuestro catálogo para recibir atención personalizada.';
+if(/ingrediente|composicion|contiene/.test(t)){
+r='Nuestro jabón facial de arroz está elaborado con base de jabón de glicerina, harina de arroz, fécula de maíz, leche en polvo y glicerina vegetal.';
+}
+else if(/modo de uso|como se usa|como usar|uso diario/.test(t)){
+r='Humedece tu rostro, aplica suavemente el jabón de arroz y enjuaga con abundante agua. Puedes utilizarlo diariamente si tu piel lo tolera. Si presentas irritación, suspende su uso.';
+}
+else if(/espuma/.test(t)){
+r='La cantidad de espuma no determina la capacidad de limpieza de un jabón. Nuestros jabones de glicerina pueden generar menos espuma y aun así limpiar eficazmente.';
+}
+else if(/entrega|envio|domicilio|ubicacion|donde estan|recoger/.test(t)){
+r='Realizamos ventas y entregas exclusivamente en Ciudad del Carmen, Campeche. La entrega a domicilio tiene un costo de $50. También puedes recoger tu pedido. Contamos con opciones de entrega gratuita en ciertas zonas y compras mayores a $500.';
+}
+else if(/pedido|comprar|pago|whatsapp|contacto|alejandra|catalogo/.test(t)){
+r='¡Con mucho gusto! Puedes consultar nuestros productos y solicitar atención personalizada desde nuestro catálogo digital.';
+link=true;
+}
+else if(/jabon|arroz|facial/.test(t)){
+r='Nuestro jabón facial de arroz tiene una presentación de 60 gramos.\n\nPrecio individual: $35.\nPaquete de 4 piezas: $120.\n\nPuedes conocerlo en nuestro catálogo.';
+link=true;
+}
+else if(/vela|canela|rosita|rosas|nochebuena|noche buena/.test(t)){
+r='Contamos con las siguientes velas:\n\nVela Rosita, aroma rosas: $35.\nVela Nochebuena, aroma rosas: $60.\nVela navideña, aroma canela: $170.';
+link=true;
+}
+else if(/precio|cuesta|costo/.test(t)){
+r='Tenemos jabones y velas desde $35. ¿Qué producto te interesa?';
+}
+else if(/recompensa|puntos|cumpleanos/.test(t)){
+r='Para consultar nuestro programa de recompensas, solicita atención personalizada desde nuestro catálogo.';
+link=true;
+}
+else if(/gracias/.test(t)){
+r='¡Ha sido un gusto atenderte! Gracias por visitar Mortero, Flores y Miel®. 🌸';
+}
+else if(/hola|buenos dias|buenas tardes|buenas noches/.test(t)){
+r='¡Hola! Soy Mieli. Qué gusto tenerte aquí. Cuéntame, ¿en qué puedo ayudarte?';
+}
+else if(/quien eres|tu nombre|como te llamas/.test(t)){
+r='Me llamo Mieli y soy la asistente virtual de Mortero, Flores y Miel®. Estoy aquí para ayudarte a conocer nuestros productos y servicios.';
+}
+else{
+r='Me gustaría ayudarte, pero todavía no tengo información suficiente para responder esa pregunta. Puedes solicitar atención personalizada desde nuestro catálogo.';
+link=true;
 }
 
-agregar(r,'bot');
-
-if(/pedido|comprar|pago|whatsapp|contacto|alejandra|catalogo/.test(t)){
-const enlace=document.createElement('a');
-enlace.href='https://morterofloresymiel.netlify.app/';
-enlace.target='_blank';
-enlace.rel='noopener noreferrer';
-enlace.textContent='Abrir catálogo digital';
-document.getElementById('chat').lastChild.appendChild(document.createElement('br'));
-document.getElementById('chat').lastChild.appendChild(enlace);
-document.getElementById('chat').scrollTop=document.getElementById('chat').scrollHeight;
-}
+agregar(r,'bot',link);
 }
 
-document.getElementById('formulario').addEventListener('submit',function(e){
+document.getElementById('formulario')
+.addEventListener('submit',function(e){
 e.preventDefault();
 const campo=document.getElementById('mensaje');
 preguntar(campo.value);
@@ -115,3 +224,4 @@ campo.value='';
 </script>
 </body>
 </html>
+
